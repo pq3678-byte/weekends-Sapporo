@@ -30,8 +30,10 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;color:
 .hero{position:relative;overflow:hidden;cursor:pointer;user-select:none;padding-bottom:clamp(36px,5vw,60px)}
 .hand{font:700 22px/1.1 Gaegu,cursive;color:var(--or-ink)}
 .wk{position:relative;display:inline-block}
-.note-hand{position:absolute;left:18%;bottom:calc(100% + 2px);display:flex;align-items:flex-end;gap:4px;white-space:nowrap;font-size:clamp(17px,2vw,23px);letter-spacing:0;transform:rotate(-4deg);transform-origin:left bottom;pointer-events:none}
-.note-hand svg{flex:none;width:clamp(34px,4vw,46px);height:clamp(28px,3.4vw,38px);margin-bottom:-14px;order:-1}
+.note-hand{position:absolute;left:calc(100% + 6px);top:-.55em;display:flex;align-items:flex-start;gap:4px;white-space:nowrap;font-size:clamp(17px,2vw,24px);letter-spacing:0;transform:rotate(-5deg);transform-origin:left center;pointer-events:none}
+.note-hand svg{flex:none;width:46px;height:38px;margin-top:10px;order:-1}
+.note-hand .ar-up{display:none}
+@media(max-width:1180px){.note-hand{left:18%;top:auto;bottom:calc(100% + 2px);align-items:flex-end;transform:rotate(-4deg);transform-origin:left bottom}.note-hand svg{width:clamp(34px,4vw,46px);height:clamp(28px,3.4vw,38px);margin:0 0 -14px}.note-hand .ar-side{display:none}.note-hand .ar-up{display:block}}
 .arch{position:absolute;left:50%;top:-6%;width:min(1100px,150vw);transform:translateX(-50%);pointer-events:none;opacity:.95}
 .hero .wrap{position:relative;z-index:2}
 .logo{padding:18px 0;margin-bottom:clamp(52px,6vw,72px)}
@@ -173,7 +175,7 @@ footer img{height:22px;width:auto;margin:11px 0}
   <div class="fx" id="fx" aria-hidden="true"></div>
   <div class="wrap">
     <div class="logo"><img class="lg-o" src="logo_orange.png" alt="Weekends"><img class="lg-w" src="logo_white.png" alt="Weekends"></div>
-    <div class="slogan">We shape <em class="wk">WEEKENDS<span class="note-hand hand" aria-hidden="true"><svg viewBox="0 0 46 38"><path d="M42 6 C24 2 8 10 10 32 M10 32 l-6 -8 M10 32 l7 -7" fill="none" stroke="#FF671D" stroke-width="3" stroke-linecap="round"/></svg>금요일에 떠나는 진짜 주말!</span></em><br>in Sapporo</div>
+    <div class="slogan">We shape <em class="wk">WEEKENDS<span class="note-hand hand" aria-hidden="true"><svg class="ar-side" viewBox="0 0 46 38"><path d="M44 6 C30 4 14 12 6 30 M6 30 l0 -10 M6 30 l9 -4" fill="none" stroke="#FF671D" stroke-width="3" stroke-linecap="round"/></svg><svg class="ar-up" viewBox="0 0 46 38"><path d="M42 6 C24 2 8 10 10 32 M10 32 l-6 -8 M10 32 l7 -7" fill="none" stroke="#FF671D" stroke-width="3" stroke-linecap="round"/></svg>금요일에 떠나는 진짜 주말!</span></em><br>in Sapporo</div>
     <h1>2027 워크샵 · 삿포로 3박 4일<small>1월 22일 금요일 – 1월 25일 월요일</small></h1>
     <div class="facts">
       <div><b>집결</b><span>1/22 06:40</span></div>
