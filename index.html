@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 삿포로 워크샵</title>
+<meta name="claude:search" content="삿포로 3박 4일 회사 워크샵 안내 페이지. 주황 전용 버스가 경로 위 정류장을 따라 달리고, 날짜별 일정에 도장을 찍고, 준비물을 체크하며 눈송이를 뿌릴 수 있습니다. 흰 바탕에 주황 그라데이션 아치와 Weekends 로고가 있는 여행 일정표 형식입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful company trip notice — 위켄즈 톤: 짧고 힘 있게, 유쾌하게
+   IDEA a Weekends trip booklet: the brand's orange arch becomes a snowy mountain, our orange tour bus (전용차량) is the guide
+   PICTURE hero arch gradient with falling snow (tap to throw more), then a route strip where the bus drives between stops
+   COLOUR white, Weekends Orange #FF671D, text #353535, black #141414 for night
+   TYPE Pretendard (Korean, all text) + Montserrat 900 for the English slogan
+   DETAIL (ref: candy-cart site) grid paper, scalloped edges, punch-hole notepad, sticker tilts, flower badges, checker band, stripes, handwritten notes
+   LAYOUT logo + slogan + title over the arch, fact tiles under; route; day cards with hanging times; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#353535,#ececec);--strong:light-dark(#141414,#ffffff);--mute:light-dark(#7a7a7a,#a3a3a3);--or:#FF671D;--or-ink:light-dark(#e2530c,#ff8a4f);--soft:light-dark(#fff3ec,#2a1a12);--line:light-dark(#ececec,#2c2c2c);--card:light-dark(#ffffff,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Pretendard Variable",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;color:var(--strong)}
+.lg-w{display:none}
+:root[data-theme=dark] .lg-o{display:none}:root[data-theme=dark] .lg-w{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-o{display:none}:root:not([data-theme=light]) .lg-w{display:block}}
+:root{--gl:light-dark(#ffe6d9,#262017)}
+.grid{background-color:var(--bg);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:28px 28px}
+.hero{position:relative;overflow:hidden;cursor:pointer;user-select:none;padding-bottom:clamp(36px,5vw,60px)}
+.hand{font:700 22px/1.1 Gaegu,cursive;color:var(--or-ink)}
+.note-hand{position:absolute;right:max(5vw,16px);top:clamp(96px,12vw,140px);transform:rotate(8deg);text-align:center;z-index:3;pointer-events:none}
+.note-hand svg{display:block;margin:4px auto 0;width:70px;height:40px}
+.arch{position:absolute;left:50%;top:-6%;width:min(1100px,150vw);transform:translateX(-50%);pointer-events:none;opacity:.95}
+.hero .wrap{position:relative;z-index:2}
+.logo{padding:18px 0;margin-bottom:clamp(24px,5vw,64px)}
+.logo img{height:34px;width:auto}
+.slogan{font:900 clamp(30px,6vw,68px)/1 Montserrat,sans-serif;letter-spacing:-.03em;color:var(--strong)}
+.slogan em{font-style:normal;color:var(--or)}
+.sub{font-size:clamp(17px,2vw,20px);margin:12px 0 0;font-weight:500}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;margin-top:clamp(28px,5vw,56px)}
+h1 small{display:block;font-size:.42em;font-weight:600;color:var(--mute);margin-top:10px;letter-spacing:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.facts div{background:var(--card);border:2px solid var(--strong);border-radius:18px;padding:14px 16px;box-shadow:4px 4px 0 var(--strong);transition:transform .2s}
+.facts div:nth-child(odd){transform:rotate(-1.5deg)}.facts div:nth-child(even){transform:rotate(1.2deg)}
+.facts div:hover{transform:rotate(0) translateY(-3px)}
+.facts b{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.facts span{font-size:19px;font-weight:800;color:var(--strong);white-space:nowrap}
+.facts .dday{background:var(--or);border-color:var(--or)}
+.facts .dday b{color:#ffe3d4}.facts .dday span{color:#fff}
+.tap{font-size:13px;color:var(--mute);margin-top:14px}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1}
+.sn{position:absolute;top:-12px;border-radius:50%;background:#cfdde8;animation:fall linear forwards}
+.sn.o{background:var(--or)}
+@keyframes fall{to{transform:translate(var(--dx),calc(var(--h) + 30px)) rotate(200deg)}}
+.pf{position:absolute;width:10px;height:10px;border-radius:50%;animation:puff .9s ease-out forwards}
+@keyframes puff{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+nav{position:sticky;top:0;z-index:5;background:var(--or)}
+nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:radial-gradient(circle at 12px 0,var(--or) 11px,transparent 12px) 0 0/24px 12px repeat-x}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#fff;color:#c2410c;outline:none}
+.sec-h{font-size:clamp(28px,3.4vw,36px);font-weight:800;margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 22px}
+.orband{background:var(--or);padding-top:clamp(48px,6vw,72px)}
+.orband .sec-h{color:#fff}.orband .lead{color:#fff;opacity:.9}
+.pad{position:relative;background:var(--card);border-radius:8px;padding:46px clamp(16px,3vw,36px) 28px;box-shadow:0 10px 0 rgba(0,0,0,.14)}
+.pad::before{content:"";position:absolute;left:14px;right:14px;top:-14px;height:28px;background:radial-gradient(circle,var(--or) 11px,transparent 12px) 0 0/38px 28px repeat-x}
+.pad-h{text-align:center;margin-bottom:4px}
+.pad-h .hand{display:inline-block;transform:rotate(-2deg)}
+.route{overflow-x:auto;padding-bottom:6px}
+.track{position:relative;min-width:720px;padding-top:96px}
+.line{position:absolute;left:4%;right:4%;top:121px;height:4px;background:repeating-linear-gradient(90deg,var(--or) 0 12px,transparent 12px 20px);border-radius:4px}
+.stops{display:flex;justify-content:space-between;position:relative}
+.stop{font:inherit;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);padding:4px;min-width:84px;min-height:44px;border-radius:14px}
+.stop i{width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--or);transition:transform .2s}
+.stop b{font-size:15px;white-space:nowrap}
+.stop small{font-size:13px;color:var(--mute);margin-top:-6px}
+.stop:hover i,.stop.on i{transform:scale(1.25);background:var(--or)}
+.stop:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.bus{position:absolute;top:2px;left:0;width:76px;height:76px;transform:translateX(-50%);transition:left .7s cubic-bezier(.5,0,.3,1);pointer-events:none;z-index:2}
+.bus svg{width:100%;height:100%;overflow:visible}
+.bus.hop svg{animation:hop .7s ease}
+@keyframes hop{0%,100%{transform:none}15%,45%,75%{transform:translateY(-4px) rotate(-1.5deg)}30%,60%,90%{transform:translateY(0)}}
+.bus.flip svg{scale:-1 1}
+.bub{margin:18px auto 0;max-width:560px;background:var(--soft);border:2px dashed var(--or);border-radius:18px;padding:14px 18px;text-align:center;font-weight:600;color:var(--strong)}
+.bub a{color:var(--or-ink);font-weight:700;white-space:nowrap}
+.day{display:grid;grid-template-columns:170px minmax(0,1fr) 300px;gap:24px;padding:28px 22px;margin-bottom:22px;background:var(--card);border:2px solid var(--strong);box-shadow:6px 6px 0 var(--or);border-radius:24px;position:relative;transition:background .4s}
+.day.on{background:var(--soft)}
+.dh .n{display:grid;place-items:center;width:78px;height:78px;font:900 15px/1 Montserrat,sans-serif;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23FF671D' d='M50 3c9 0 12 10 19 12s17-5 22 2-2 15 1 22 12 9 10 19-12 10-15 17 4 16-3 21-15-1-22 2-10 12-19 10-10-12-17-15-16 4-21-3 1-15-2-22-12-10-10-19 12-10 15-17-4-16 3-21 15 1 22-2 8-9 17-9z'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-8deg);margin-bottom:6px}
+.day:nth-child(even) .dh .n{transform:rotate(7deg)}
+.dh h3{font-size:30px;font-weight:800;margin:4px 0 6px;white-space:nowrap}
+.dh p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.stamp-btn{font:inherit;font-size:14px;font-weight:700;color:var(--or-ink);background:var(--card);border:2px dashed var(--or);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.stamp-btn:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.stamp{position:absolute;left:112px;top:16px;z-index:2;background:color-mix(in srgb,var(--card) 70%,transparent);width:96px;height:96px;border-radius:50%;border:3px solid var(--or);color:var(--or);display:grid;place-items:center;text-align:center;font:900 13px/1.15 Montserrat,sans-serif;transform:rotate(-14deg) scale(0);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.3,1.8,.5,1),opacity .2s}
+.stamp::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--or);border-radius:50%}
+.day.done .stamp{transform:rotate(-14deg) scale(1);opacity:.9}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl .t{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;color:var(--or-ink)}
+.tl .t i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);vertical-align:middle}
+.tl b{font-weight:700;color:var(--strong)}
+.tl .sight .t i{background:var(--or)}
+.tl small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.side{display:flex;flex-direction:column;gap:12px}
+.meal{background:var(--soft);border-radius:18px;padding:14px 16px}
+.meal h4,.hotel h4{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:600}
+.meal dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+.meal dt{font-weight:700;white-space:nowrap}
+.meal dd{margin:0;color:var(--strong);font-weight:600}
+.meal dd small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.meal .free{color:var(--mute);font-weight:400}
+.hotel{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--card)}
+.hotel strong{font-size:17px;color:var(--strong)}
+.hotel small{display:block;color:var(--mute);font-size:13px}
+.checker{height:28px;background:conic-gradient(var(--or) 25%,var(--bg) 0 50%,var(--or) 0 75%,var(--bg) 0) 0 0/28px 28px}
+.stripes{background:repeating-linear-gradient(90deg,var(--soft) 0 22px,var(--bg) 22px 44px)}
+.stripes .box{border:2px solid var(--strong);box-shadow:5px 5px 0 var(--strong)}
+.cloud{position:relative;background:var(--soft);border-radius:40px;padding:clamp(28px,4vw,48px) clamp(18px,4vw,48px);margin-block:28px}
+.cloud::before,.cloud::after{content:"";position:absolute;left:30px;right:30px;height:28px;background:radial-gradient(circle at 20px 28px,var(--soft) 19px,transparent 20px) 0 0/40px 28px repeat-x}
+.cloud::before{top:-27px}.cloud::after{bottom:-27px;transform:scaleY(-1)}
+.cloud .chk label:hover{background:var(--card)}
+.meet{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.box{background:var(--card);border:2px solid var(--strong);box-shadow:5px 5px 0 var(--or);border-radius:24px;padding:22px 24px}
+.box h2{font-size:22px;margin-bottom:14px}
+.big{font:900 clamp(34px,4.4vw,46px)/1 Montserrat,sans-serif;color:var(--or);white-space:nowrap}
+.meet p{margin:10px 0 0}
+.fl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.fl:first-of-type{border-top:0;padding-top:0}
+.fl .no{font:800 14px Montserrat,sans-serif;background:var(--or);color:#fff;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.fl .rt{font-weight:700;color:var(--strong)}
+.fl .tm{font:800 20px Montserrat,sans-serif;white-space:nowrap;color:var(--strong)}
+.fl .sub2{grid-column:2/4;color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.incl ul{margin:0;padding:0;list-style:none}
+.incl li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.incl li:last-child{border-bottom:0}
+.mk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;background:var(--or);margin-top:2px}
+.no-mk{background:var(--strong);color:var(--bg)}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.bar{flex:1 1 200px;height:12px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .35s;border-radius:99px}
+.prog b{font:800 16px Montserrat,sans-serif;color:var(--strong)}
+.btn{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.btn:hover,.btn:focus-visible{border-color:var(--or);color:var(--or-ink);outline:none}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:0;padding:0;list-style:none}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;cursor:pointer;min-height:44px}
+.chk label:hover{background:var(--soft)}
+.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--or)}
+.chk input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.chk small{display:block;color:var(--mute);font-size:13px}
+.ready{display:none;margin-top:14px;font-weight:800;color:var(--or-ink);font-size:18px}
+.ready.on{display:block;animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.note{font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:16px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer img{height:22px;width:auto;margin:11px 0}
+@media(prefers-reduced-motion:reduce){.sn,.pf,.bus.hop svg,.ready.on{animation:none}.sn{display:none}.bus,.stamp{transition:none}}
+@media(max-width:960px){.day{grid-template-columns:150px minmax(0,1fr)}.side{grid-column:2}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.meet,.two{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr);gap:14px;padding-inline:14px}.side{grid-column:auto}.dh h3{font-size:26px}.stamp{width:80px;height:80px;font-size:11px;left:auto;right:14px}}
+@media(max-width:720px){.note-hand{display:none}}
+@media(max-width:600px){.chk{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:50px minmax(0,1fr);gap:10px}.facts span{font-size:16px}.box{padding:18px}}
+</style>
+</head>
+<body>
+<header class="hero band grid" id="hero" aria-label="워크샵 개요">
+  <img class="arch" src="gradient.png" alt="">
+  <div class="fx" id="fx" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="logo"><img class="lg-o" src="logo_orange.png" alt="Weekends"><img class="lg-w" src="logo_white.png" alt="Weekends"></div>
+    <div class="slogan">We shape <em>WEEKENDS</em><br>in Sapporo</div>
+    <p class="sub">주말을 빚는 사람들, 이번 주말은 눈 덮인 삿포로에서.</p>
+    <h1>2027 워크샵 · 삿포로 3박 4일<small>1월 22일 금요일 – 1월 25일 월요일</small></h1>
+    <div class="facts">
+      <div><b>집결</b><span>1/22 06:40</span></div>
+      <div class="dday"><b>출발까지</b><span id="dday">D-43</span></div>
+      <div><b>항공</b><span>이스타항공</span></div>
+      <div><b>인원</b><span>12명</span></div>
+    </div>
+    <p class="tap">빈 곳을 눌러 보세요. 눈이 펑!</p>
+  </div>
+  <div class="note-hand hand" aria-hidden="true">금요일에 떠나는<br>진짜 주말!<svg viewBox="0 0 70 40"><path d="M60 4 C40 2 18 10 14 30 M14 30 l-6 -9 M14 30 l9 -6" fill="none" stroke="#FF671D" stroke-width="3" stroke-linecap="round"/></svg></div>
+</header>
+
+<nav aria-label="바로가기"><div class="wrap"><a href="#trip">경로</a><a href="#meet">집결 · 항공</a><a href="#plan">날짜별 일정</a><a href="#incl">포함 사항</a><a href="#pack">준비물</a></div></nav>
+
+<main>
+<section class="band orband" id="trip">
+  <div class="wrap">
+    <h2 class="sec-h">버스 타고 한 바퀴</h2>
+    <p class="lead">정류장을 누르면 우리 전용 버스가 그곳으로 달려가요.</p>
+    <div class="pad"><div class="pad-h"><span class="hand">우리의 3박 4일 경로</span></div>
+    <div class="route"><div class="track" id="track">
+      <div class="line"></div>
+      <div class="bus" id="bus" aria-hidden="true"><svg viewBox="0 0 80 80">
+        <ellipse cx="40" cy="73" rx="34" ry="4" fill="#000" opacity=".12"/>
+        <rect x="5" y="24" width="68" height="40" rx="10" fill="#FF671D"/>
+        <rect x="5" y="50" width="68" height="14" rx="6" fill="#e2530c"/>
+        <path d="M9 24 Q12 15 24 16 L60 16 Q70 16 72 24Z" fill="#fff"/>
+        <circle cx="20" cy="17" r="4" fill="#fff"/><circle cx="44" cy="15" r="5" fill="#fff"/><circle cx="62" cy="17" r="4" fill="#fff"/>
+        <rect x="10" y="30" width="12" height="12" rx="3" fill="#dff0fa"/><rect x="25" y="30" width="12" height="12" rx="3" fill="#dff0fa"/><rect x="40" y="30" width="12" height="12" rx="3" fill="#dff0fa"/>
+        <path d="M56 30 h10 a4 4 0 0 1 4 4 v14 h-14z" fill="#dff0fa"/>
+        <rect x="12" y="32" width="4" height="8" rx="2" fill="#fff" opacity=".8"/><rect x="42" y="32" width="4" height="8" rx="2" fill="#fff" opacity=".8"/>
+        <circle cx="70" cy="55" r="2.6" fill="#ffe08a"/>
+        <rect x="3" y="54" width="4" height="4" rx="1" fill="#ff3b3b"/>
+        <circle cx="20" cy="64" r="8" fill="#353535"/><circle cx="20" cy="64" r="3.2" fill="#cfcfcf"/>
+        <circle cx="58" cy="64" r="8" fill="#353535"/><circle cx="58" cy="64" r="3.2" fill="#cfcfcf"/>
+      </svg></div>
+      <div class="stops" id="stops"></div>
+    </div></div>
+    <p class="bub" id="bub" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band grid" id="meet">
+  <div class="wrap meet">
+    <div class="box">
+      <h2>출발일 집결</h2>
+      <div class="big">06:40</div>
+      <p><b>인천공항 제1여객터미널 3층 출국장</b><br>동편 1번 출입구 · 하나투어 21–24번 테이블</p>
+      <p class="note">하나투어 당직자 미팅 후 함께 출국 수속합니다. 이스타항공은 제1터미널이에요.</p>
+    </div>
+    <div class="box">
+      <h2>항공편</h2>
+      <div class="fl"><span class="no">ZE625</span><span class="rt">인천 → 신치토세</span><span class="tm">09:10</span><span class="sub2">1/22 (금) · 11:40 도착</span></div>
+      <div class="fl"><span class="no">ZE626</span><span class="rt">신치토세 → 인천</span><span class="tm">13:00</span><span class="sub2">1/25 (월) · 16:00 도착 후 해산</span></div>
+      <p class="note" style="margin:12px 0 0">이코노미 · 한국과 시차가 없어요</p>
+    </div>
+  </div>
+</section>
+
+<section class="band grid" id="plan" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="sec-h">날짜별 일정</h2>
+    <p class="lead">현지에서는 가이드와 전용차량으로 움직여요. 하루를 마치면 도장을 꾹!</p>
+    <div id="days"></div>
+  </div>
+</section>
+
+<div class="checker" aria-hidden="true"></div>
+<section class="band stripes" id="incl">
+  <div class="wrap">
+    <h2 class="sec-h">포함 사항</h2>
+    <p class="lead">쇼핑센터 방문 없는 일정이에요. 인솔자 없이 현지 가이드가 안내합니다.</p>
+    <div class="two">
+      <div class="box incl"><h2>포함 <span class="hand">다 들어 있어요!</span></h2><ul id="yes"></ul></div>
+      <div class="box incl"><h2>개별 부담</h2><ul id="no"></ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="checker" aria-hidden="true"></div>
+<section class="band" id="pack">
+  <div class="wrap cloud">
+    <h2 class="sec-h">준비물 체크</h2>
+    <p class="lead">1월 삿포로는 평균 최고 약 −1℃, 최저 약 −7℃예요. 체크와 도장은 이 기기에만 저장됩니다.</p>
+    <div class="prog"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 / 0</b><button class="btn" id="reset" type="button">모두 해제</button></div>
+    <ul class="chk" id="chk"></ul>
+    <p class="ready" id="ready">출발 준비 완료! 이제 주말만 기다리면 돼요.</p>
+    <p class="note">준비물 목록은 참고용으로 정리한 것이에요.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap"><span>일정은 항공 및 현지 사정에 따라 다소 변경될 수 있어요. 호텔은 일정표 기준이며 동급으로 바뀔 수 있습니다. · 진행: 하나투어</span><span><img class="lg-o" src="logo_orange.png" alt="Weekends"><img class="lg-w" src="logo_white.png" alt="Weekends"></span></div></footer>
+
+<script>
+{
+const days=[
+ {n:'DAY 1',d:'1/22',w:'금',r:'인천 → 신치토세 → 조잔케이',it:[
+  {t:'06:40',h:'인천공항 집결 · 출국 준비',s:'제1여객터미널 3층 동편 1번 출입구, 하나투어 21–24번 테이블'},
+  {t:'09:10',h:'이스타항공 ZE625 인천 출발'},
+  {t:'11:40',h:'신치토세 국제공항 도착',s:'가이드 미팅 후 전용차량으로 이동'},
+  {h:'시코츠 호수',x:1,s:'겨울에도 잘 얼지 않는 칼데라 호수'},
+  {h:'조잔케이로 이동, 호텔 체크인',s:'호텔 대욕장 온천 이용'}],
+  m:[['중식','현지식'],['석식','호텔식','조잔케이 뷰 호텔']],ho:['조잔케이 뷰 호텔','온천 마을 조잔케이']},
+ {n:'DAY 2',d:'1/23',w:'토',r:'조잔케이 → 오타루 → 삿포로',it:[
+  {h:'호텔 조식 후 가이드 미팅'},
+  {h:'오타루로 이동'},
+  {h:'아사리카와 온천 스키장',x:1,s:'눈썰매장 이용'},
+  {h:'오타루 관광',x:1,s:'오타루 운하, 오타루 과자거리, 기타이치 가라스 공방거리, 오르골당'},
+  {h:'삿포로로 이동, 호텔 체크인'}],
+  m:[['조식','호텔식'],['중식','스시 정식','오타루 우시오테이'],['석식','대게 뷔페 + 노미호다이','CRAB HOUSE HOKKAIDO · 노미호다이는 음료 무제한']],ho:['뉴오타니 인 삿포로','삿포로 시내, 2박']},
+ {n:'DAY 3',d:'1/24',w:'일',r:'삿포로 시내 도보 관광',it:[
+  {h:'호텔 조식 후 가이드 미팅'},
+  {h:'스텔라 플레이스',x:1,s:'삿포로역과 바로 연결된 대형 복합 쇼핑몰'},
+  {h:'다이마루 백화점',x:1},
+  {h:'스스키노 코코노',x:1,s:'엔터 · 쇼핑 · 문화가 결합된 복합 쇼핑몰'},
+  {h:'모유쿠',x:1,s:'도심형 수족관과 라이프스타일 숍, 맛집이 모인 복합문화 공간'},
+  {h:'다누키코지 상점가',x:1,s:'빈티지, 잡화점, 맛집이 모인 900m 길이 상점가'},
+  {h:'석식 후 호텔 휴식'}],
+  m:[['조식','호텔식'],['중식','자유식',null,1],['석식','자유식',null,1]],ho:['뉴오타니 인 삿포로','연박']},
+ {n:'DAY 4',d:'1/25',w:'월',r:'삿포로 → 신치토세 → 인천',it:[
+  {h:'호텔 조식 후 가이드 미팅'},
+  {h:'북해도 구 도청사',x:1,s:'붉은 벽돌의 옛 도청 건물'},
+  {h:'치토세 공항 국내선 청사',x:1,s:'제과회사 팝업스토어 · 기념품 쇼핑'},
+  {t:'13:00',h:'이스타항공 ZE626 신치토세 출발'},
+  {t:'16:00',h:'인천공항 도착 후 해산'}],
+  m:[['조식','호텔식']],ho:null}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='sapporo27-weekends';
+let st={pack:{},stamp:{}};try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)st={pack:v.pack||{},stamp:v.stamp||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const daysEl=document.getElementById('days');
+daysEl.innerHTML=days.map((d,i)=>`
+<article class="day" id="day${i+1}">
+ <div class="dh"><div class="n">${d.n}</div><h3>${d.d} (${d.w})</h3><p>${d.r}</p><button class="stamp-btn" type="button" data-i="${i}">도장 찍기</button></div>
+ <ol class="tl">${d.it.map(x=>`<li class="${x.x?'sight':''}"><span class="t">${x.t||'<i></i>'}</span><span><b>${x.h}</b>${x.s?`<small>${x.s}</small>`:''}</span></li>`).join('')}</ol>
+ <div class="side">
+  <div class="meal"><h4>식사</h4><dl>${d.m.map(m=>`<dt>${m[0]}</dt><dd class="${m[3]?'free':''}">${m[1]}${m[2]?`<small>${m[2]}</small>`:''}</dd>`).join('')}</dl></div>
+  ${d.ho?`<div class="hotel"><h4>숙소</h4><strong>${d.ho[0]}</strong><small>${d.ho[1]} · 또는 동급</small></div>`:''}
+ </div>
+ <div class="stamp" aria-hidden="true">WEEKENDS<br>${d.d}<br>DONE!</div>
+</article>`).join('');
+const paintStamps=()=>daysEl.querySelectorAll('.day').forEach((el,i)=>{const on=!!st.stamp[i];el.classList.toggle('done',on);const b=el.querySelector('.stamp-btn');b.textContent=on?'도장 지우기':'도장 찍기';b.setAttribute('aria-pressed',on)});
+daysEl.addEventListener('click',e=>{const b=e.target.closest('.stamp-btn');if(!b)return;const i=+b.dataset.i;st.stamp[i]=!st.stamp[i];save();paintStamps();if(st.stamp[i]){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,document.body,true)}});
+paintStamps();
+
+const yes=[['항공','이스타항공 이코노미 왕복'],['숙박','3박 (일정표상 호텔)'],['식사','일정표에 적힌 조식 · 중식 · 석식'],['교통','현지 전용차량'],['관광지 입장료','일정 내 전부'],['현지 가이드','가이드 · 기사 팁 포함'],['여행자보험','1억원 보장']];
+const no=[['3일차 점심 · 저녁','삿포로 시내 자유식'],['개인 경비','쇼핑, 추가 음료 등'],['매너팁','개인 선택']];
+const li=(a,c,m)=>a.map(x=>`<li><span class="mk ${c}">${m}</span><span><b>${x[0]}</b> · ${x[1]}</span></li>`).join('');
+document.getElementById('yes').innerHTML=li(yes,'','✓');
+document.getElementById('no').innerHTML=li(no,'no-mk','!');
+
+const stops=[
+ ['인천','출발',1,'06:40, 제1터미널 3층 동편 1번 출입구에서 만나요!'],
+ ['시코츠 호수','1일차',1,'겨울에도 잘 얼지 않는 맑은 칼데라 호수예요.'],
+ ['조잔케이','1일차',1,'온천 마을! 호텔 대욕장에서 몸 녹이기.'],
+ ['오타루','2일차',2,'눈썰매 타고, 스시 먹고, 운하 산책. 저녁은 대게!'],
+ ['삿포로','3일차',3,'시내 도보 관광. 점심 · 저녁은 자유식이에요.'],
+ ['신치토세','4일차',4,'제과회사 팝업스토어에서 기념품 쇼핑.'],
+ ['인천','도착',4,'16:00 도착 후 해산. 다들 수고했어요!']
+];
+const track=document.getElementById('track'),bus=document.getElementById('bus'),bub=document.getElementById('bub'),stopsEl=document.getElementById('stops');
+stopsEl.innerHTML=stops.map((s,i)=>`<button class="stop" type="button" data-i="${i}"><i></i><b>${s[0]}</b><small>${s[1]}</small></button>`).join('');
+let cur=-1;
+const go=(i,anim)=>{
+ const btns=stopsEl.querySelectorAll('.stop'),b=btns[i];
+ btns.forEach(x=>x.classList.toggle('on',x===b));
+ bus.classList.toggle('flip',i<cur);
+ bus.style.left=(b.offsetLeft+b.offsetWidth/2)+'px';
+ if(anim&&!reduce){bus.classList.remove('hop');void bus.offsetWidth;bus.classList.add('hop')}
+ const s=stops[i],d=s[2];
+ bub.innerHTML=`<b>${esc(s[0])}</b> · ${esc(s[3])} <a href="#day${d}">${d}일차 일정 보기</a>`;
+ daysEl.querySelectorAll('.day').forEach((el,k)=>el.classList.toggle('on',anim&&k===d-1));
+ cur=i;
+};
+stopsEl.addEventListener('click',e=>{const b=e.target.closest('.stop');if(b)go(+b.dataset.i,true)});
+document.addEventListener('keydown',e=>{if(!e.target.closest||!e.target.closest('.stop'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=Math.max(0,Math.min(stops.length-1,cur+(e.key==='ArrowRight'?1:-1)));go(n,true);stopsEl.children[n].focus();e.preventDefault()}});
+
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dep=new Date(2027,0,22),end=new Date(2027,0,25);
+const diff=Math.round((dep-today)/864e5),dd=document.getElementById('dday');
+dd.textContent=diff>0?`D-${diff}`:diff===0?'오늘 출발!':today<=end?`여행 ${1-diff}일차`:'다녀왔어요';
+const startStop=diff>0?0:today>end?6:[0,3,4,5][Math.min(3,-diff)];
+const ro=new ResizeObserver(()=>{if(cur>=0){bus.style.transition='none';go(cur,false);void bus.offsetWidth;bus.style.transition=''}});
+ro.observe(track);
+go(startStop,false);
+
+const chk=document.getElementById('chk');
+const items=[
+ ['passport','여권','귀국일까지 유효한지 확인'],
+ ['vjw','Visit Japan Web 등록','입국 심사 · 세관 QR 미리 발급'],
+ ['yen','엔화 · 해외결제 카드','3일차 자유식, 개인 쇼핑용'],
+ ['data','데이터 (eSIM · 로밍 · 포켓와이파이)','도보 관광 · 자유식 때 지도 필수'],
+ ['coat','두꺼운 외투 · 장갑 · 모자 · 목도리',''],
+ ['shoes','미끄럼 방지 신발 또는 아이젠','눈길 · 빙판 도보 관광'],
+ ['sled','눈썰매용 방수 바지 · 장갑','2일차 아사리카와 스키장'],
+ ['plug','돼지코 어댑터 (110V)','일본 콘센트는 11자형'],
+ ['battery','보조배터리','위탁 수하물 불가, 기내 반입만'],
+ ['meds','상비약 · 핫팩 · 립밤','']
+];
+chk.innerHTML=items.map(i=>`<li><label for="c-${i[0]}"><input type="checkbox" id="c-${i[0]}" data-k="${i[0]}"><span>${esc(i[1])}${i[2]?`<small>${esc(i[2])}</small>`:''}</span></label></li>`).join('');
+const ready=document.getElementById('ready');
+const sync=()=>{
+ let c=0;chk.querySelectorAll('input').forEach(b=>{b.checked=!!st.pack[b.dataset.k];if(b.checked)c++});
+ document.getElementById('pbar').style.width=(c/items.length*100)+'%';
+ document.getElementById('ptxt').textContent=`${c} / ${items.length}`;
+ const all=c===items.length;ready.classList.toggle('on',all);save();return all;
+};
+chk.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;st.pack[k]=e.target.checked;if(sync()){const r=ready.getBoundingClientRect();burst(r.left+60,r.top+12,document.body,true,26)}});
+document.getElementById('reset').addEventListener('click',()=>{st.pack={};sync()});
+sync();
+
+const fx=document.getElementById('fx'),hero=document.getElementById('hero');
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const flake=(delay)=>{const e=document.createElement('span'),z=3+rnd()*7;e.className='sn'+(rnd()<.12?' o':'');
+ e.style.cssText=`left:${rnd()*100}%;width:${z}px;height:${z}px;opacity:${.5+rnd()*.5};--dx:${(rnd()*80-40).toFixed(0)}px;--h:${hero.offsetHeight}px;animation-duration:${(6+rnd()*8).toFixed(1)}s;animation-delay:${delay}s`;
+ e.addEventListener('animationend',()=>{e.remove();if(fx.childElementCount<60)flake(0)});fx.appendChild(e)};
+if(!reduce)for(let i=0;i<46;i++)flake(-(rnd()*12).toFixed(1));
+function burst(x,y,host,fixed,n=14){
+ if(reduce)return;
+ for(let i=0;i<n;i++){const p=document.createElement('span'),a=Math.PI*2*i/n+rnd()*.4,r=40+rnd()*60;
+  p.className='pf';p.style.cssText=`position:${fixed?'fixed':'absolute'};left:${x-5}px;top:${y-5}px;z-index:20;background:${rnd()<.45?'#FF671D':'#cfdde8'};--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px`;
+  p.addEventListener('animationend',()=>p.remove());host.appendChild(p)}
+}
+hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=hero.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top,fx,false)});
+}
+</script>
+</body>
+</html>
