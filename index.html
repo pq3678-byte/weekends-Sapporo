@@ -29,11 +29,12 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;color:
 .grid{background-color:var(--bg);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:28px 28px}
 .hero{position:relative;overflow:hidden;cursor:pointer;user-select:none;padding-bottom:clamp(36px,5vw,60px)}
 .hand{font:700 22px/1.1 Gaegu,cursive;color:var(--or-ink)}
-.note-hand{position:absolute;right:max(5vw,16px);top:clamp(96px,12vw,140px);transform:rotate(8deg);text-align:center;z-index:3;pointer-events:none}
-.note-hand svg{display:block;margin:4px auto 0;width:70px;height:40px}
+.wk{position:relative;display:inline-block}
+.note-hand{position:absolute;left:18%;bottom:calc(100% + 2px);display:flex;align-items:flex-end;gap:4px;white-space:nowrap;font-size:clamp(17px,2vw,23px);letter-spacing:0;transform:rotate(-4deg);transform-origin:left bottom;pointer-events:none}
+.note-hand svg{flex:none;width:clamp(34px,4vw,46px);height:clamp(28px,3.4vw,38px);margin-bottom:-14px;order:-1}
 .arch{position:absolute;left:50%;top:-6%;width:min(1100px,150vw);transform:translateX(-50%);pointer-events:none;opacity:.95}
 .hero .wrap{position:relative;z-index:2}
-.logo{padding:18px 0;margin-bottom:clamp(24px,5vw,64px)}
+.logo{padding:18px 0;margin-bottom:clamp(52px,6vw,72px)}
 .logo img{height:34px;width:auto}
 .slogan{font:900 clamp(30px,6vw,68px)/1 Montserrat,sans-serif;letter-spacing:-.03em;color:var(--strong)}
 .slogan em{font-style:normal;color:var(--or)}
@@ -162,7 +163,7 @@ footer img{height:22px;width:auto;margin:11px 0}
 @media(prefers-reduced-motion:reduce){.sn,.pf,.bus.hop svg,.ready.on{animation:none}.sn{display:none}.bus,.stamp{transition:none}}
 @media(max-width:960px){.day{grid-template-columns:150px minmax(0,1fr)}.side{grid-column:2}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.meet,.two{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr);gap:14px;padding-inline:14px}.side{grid-column:auto}.dh h3{font-size:26px}.stamp{width:80px;height:80px;font-size:11px;left:auto;right:14px}}
-@media(max-width:720px){.note-hand{display:none}}
+@media(max-width:600px){.slogan .wk{display:block;width:max-content;margin-top:38px}.slogan br{display:none}}
 @media(max-width:600px){.chk{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:50px minmax(0,1fr);gap:10px}.facts span{font-size:16px}.box{padding:18px}}
 </style>
 </head>
@@ -172,8 +173,7 @@ footer img{height:22px;width:auto;margin:11px 0}
   <div class="fx" id="fx" aria-hidden="true"></div>
   <div class="wrap">
     <div class="logo"><img class="lg-o" src="logo_orange.png" alt="Weekends"><img class="lg-w" src="logo_white.png" alt="Weekends"></div>
-    <div class="slogan">We shape <em>WEEKENDS</em><br>in Sapporo</div>
-    <p class="sub">주말을 빚는 사람들, 이번 주말은 눈 덮인 삿포로에서.</p>
+    <div class="slogan">We shape <em class="wk">WEEKENDS<span class="note-hand hand" aria-hidden="true"><svg viewBox="0 0 46 38"><path d="M42 6 C24 2 8 10 10 32 M10 32 l-6 -8 M10 32 l7 -7" fill="none" stroke="#FF671D" stroke-width="3" stroke-linecap="round"/></svg>금요일에 떠나는 진짜 주말!</span></em><br>in Sapporo</div>
     <h1>2027 워크샵 · 삿포로 3박 4일<small>1월 22일 금요일 – 1월 25일 월요일</small></h1>
     <div class="facts">
       <div><b>집결</b><span>1/22 06:40</span></div>
@@ -183,7 +183,6 @@ footer img{height:22px;width:auto;margin:11px 0}
     </div>
     <p class="tap">빈 곳을 눌러 보세요. 눈이 펑!</p>
   </div>
-  <div class="note-hand hand" aria-hidden="true">금요일에 떠나는<br>진짜 주말!<svg viewBox="0 0 70 40"><path d="M60 4 C40 2 18 10 14 30 M14 30 l-6 -9 M14 30 l9 -6" fill="none" stroke="#FF671D" stroke-width="3" stroke-linecap="round"/></svg></div>
 </header>
 
 <nav aria-label="바로가기"><div class="wrap"><a href="#trip">경로</a><a href="#meet">집결 · 항공</a><a href="#plan">날짜별 일정</a><a href="#incl">포함 사항</a><a href="#pack">준비물</a></div></nav>
