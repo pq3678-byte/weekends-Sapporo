@@ -29,12 +29,9 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;color:
 .grid{background-color:var(--bg);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:28px 28px}
 .hero{position:relative;overflow:hidden;cursor:pointer;user-select:none;padding-bottom:clamp(36px,5vw,60px)}
 .hand{font:700 22px/1.1 Gaegu,cursive;color:var(--or-ink)}
-.wk{position:relative;display:inline-block}
-.note-hand{position:absolute;left:calc(100% + 10px);top:-.35em;display:flex;align-items:flex-start;gap:4px;white-space:nowrap;font-size:clamp(17px,2vw,24px);letter-spacing:0;transform:rotate(-5deg);transform-origin:left center;pointer-events:none}
-@media(max-width:1180px){.note-hand{left:18%;top:auto;bottom:calc(100% + 2px);align-items:flex-end;transform:rotate(-4deg);transform-origin:left bottom}}
 .arch{position:absolute;left:50%;top:-6%;width:min(1100px,150vw);transform:translateX(-50%);pointer-events:none;opacity:.95}
 .hero .wrap{position:relative;z-index:2}
-.logo{padding:18px 0;margin-bottom:clamp(52px,6vw,72px)}
+.logo{padding:18px 0;margin-bottom:clamp(24px,5vw,64px)}
 .logo img{height:34px;width:auto}
 .slogan{font:900 clamp(30px,6vw,68px)/1 Montserrat,sans-serif;letter-spacing:-.03em;color:var(--strong)}
 .slogan em{font-style:normal;color:var(--or)}
@@ -163,7 +160,6 @@ footer img{height:22px;width:auto;margin:11px 0}
 @media(prefers-reduced-motion:reduce){.sn,.pf,.bus.hop svg,.ready.on{animation:none}.sn{display:none}.bus,.stamp{transition:none}}
 @media(max-width:960px){.day{grid-template-columns:150px minmax(0,1fr)}.side{grid-column:2}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.meet,.two{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr);gap:14px;padding-inline:14px}.side{grid-column:auto}.dh h3{font-size:26px}.stamp{width:80px;height:80px;font-size:11px;left:auto;right:14px}}
-@media(max-width:600px){.slogan .wk{display:block;width:max-content;margin-top:38px}.slogan br{display:none}}
 @media(max-width:600px){.chk{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:50px minmax(0,1fr);gap:10px}.facts span{font-size:16px}.box{padding:18px}}
 </style>
 </head>
@@ -173,7 +169,7 @@ footer img{height:22px;width:auto;margin:11px 0}
   <div class="fx" id="fx" aria-hidden="true"></div>
   <div class="wrap">
     <div class="logo"><img class="lg-o" src="logo_orange.png" alt="Weekends"><img class="lg-w" src="logo_white.png" alt="Weekends"></div>
-    <div class="slogan">We shape <em class="wk">WEEKENDS<span class="note-hand hand" aria-hidden="true">금요일에 떠나는 진짜 주말!</span></em><br>in Sapporo</div>
+    <div class="slogan">We shape <em>WEEKENDS</em><br>in Sapporo</div>
     <h1>2027 워크샵 · 삿포로 3박 4일<small>1월 22일 금요일 – 1월 25일 월요일</small></h1>
     <div class="facts">
       <div><b>집결</b><span>1/22 06:40</span></div>
