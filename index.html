@@ -16,8 +16,8 @@
    TYPE Pretendard (Korean, all text) + Montserrat 900 for the English slogan
    DETAIL (ref: candy-cart site) grid paper, scalloped edges, punch-hole notepad, sticker tilts, flower badges, checker band, stripes, handwritten notes
    LAYOUT logo + slogan + title over the arch, fact tiles under; route; day cards with hanging times; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#353535,#ececec);--strong:light-dark(#141414,#ffffff);--mute:light-dark(#7a7a7a,#a3a3a3);--or:#FF671D;--or-ink:light-dark(#e2530c,#ff8a4f);--soft:light-dark(#fff3ec,#2a1a12);--line:light-dark(#ececec,#2c2c2c);--card:light-dark(#ffffff,#1c1c1c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#353535,#ececec);--strong:light-dark(#141414,#ffffff);--mute:light-dark(#7a7a7a,#a3a3a3);--or:#FF671D;--or-ink:light-dark(#e2530c,#ff8a4f);--soft:light-dark(#fff3ec,#2a1a12);--line:light-dark(#ececec,#2c2c2c);--card:light-dark(#ffffff,#1c1c1c)}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Pretendard Variable",system-ui,sans-serif;overflow-x:clip}
@@ -25,8 +25,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Pr
 .wrap{max-width:1180px;margin:0 auto}
 h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;color:var(--strong)}
 .lg-w{display:none}
-:root[data-theme=dark] .lg-o{display:none}:root[data-theme=dark] .lg-w{display:block}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-o{display:none}:root:not([data-theme=light]) .lg-w{display:block}}
 :root{--gl:light-dark(#ffe6d9,#262017)}
 .grid{background-color:var(--bg);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:28px 28px}
 .hero{position:relative;overflow:hidden;cursor:pointer;user-select:none;padding-bottom:clamp(36px,5vw,60px)}
