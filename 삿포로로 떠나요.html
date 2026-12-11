@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 삿포로 워크샵</title>
-<meta name="claude:search" content="삿포로 3박 4일 회사 워크샵 안내 페이지. 주황 전용 버스가 경로 위 정류장을 따라 달리고, 날짜별 일정에 도장을 찍고, 준비물을 체크하며 눈송이를 뿌릴 수 있습니다. 흰 바탕에 주황 그라데이션 아치와 Weekends 로고가 있는 여행 일정표 형식입니다.">
+<meta name="claude:search" content="삿포로 3박 4일 회사 워크샵 안내 페이지. 주황 전용 버스가 경로 위 정류장을 따라 달리고, 날짜별 일정에 도장을 찍고, 장소를 눌러 구글 지도를 열고, 준비물을 체크하며 눈송이를 뿌릴 수 있습니다. 흰 바탕에 주황 그라데이션 아치와 Weekends 로고가 있는 여행 일정표 형식입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
@@ -102,6 +102,9 @@ nav a:hover,nav a:focus-visible{background:#fff;color:#c2410c;outline:none}
 .tl b{font-weight:700;color:var(--strong)}
 .tl .sight .t i{background:var(--or)}
 .tl small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.map{color:inherit;text-decoration:none;border-bottom:2px dotted var(--or);padding-bottom:1px}
+.map:hover,.map:focus-visible{color:var(--or-ink);border-bottom-style:solid;outline:none}
+.pin{display:inline-block;width:14px;height:14px;margin-left:4px;vertical-align:-1px;fill:var(--or)}
 .side{display:flex;flex-direction:column;gap:12px}
 .meal{background:var(--soft);border-radius:18px;padding:14px 16px}
 .meal h4,.hotel h4{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:600}
@@ -232,7 +235,7 @@ footer img{height:22px;width:auto;margin:11px 0}
 <section class="band grid" id="plan" style="padding-top:0">
   <div class="wrap">
     <h2 class="sec-h">날짜별 일정</h2>
-    <p class="lead">현지에서는 가이드와 전용차량으로 움직여요. 하루를 마치면 도장을 꾹!</p>
+    <p class="lead">현지에서는 가이드와 전용차량으로 움직여요. 점선 밑줄과 핀이 있는 곳을 누르면 구글 지도가 열려요. 하루를 마치면 도장을 꾹!</p>
     <div id="days"></div>
   </div>
 </section>
@@ -280,7 +283,7 @@ const days=[
   {h:'아사리카와 온천 스키장',x:1,s:'눈썰매장 이용'},
   {h:'오타루 관광',x:1,s:'오타루 운하, 오타루 과자거리, 기타이치 가라스 공방거리, 오르골당'},
   {h:'삿포로로 이동, 호텔 체크인'}],
-  m:[['조식','호텔식'],['중식','스시 정식','오타루 우시오테이'],['석식','대게 뷔페 + 노미호다이','CRAB HOUSE HOKKAIDO · 노미호다이는 음료 무제한']],ho:['뉴오타니 인 삿포로','삿포로 시내, 2박']},
+  m:[['조식','호텔식'],['중식','스시 정식','오타루 우시오테이'],['석식','대게 뷔페 + 노미호다이 (음료 무제한)','CRAB HOUSE HOKKAIDO']],ho:['뉴오타니 인 삿포로','삿포로 시내, 2박']},
  {n:'DAY 3',d:'1/24',w:'일',r:'삿포로 시내 도보 관광',it:[
   {h:'호텔 조식 후 가이드 미팅'},
   {h:'스텔라 플레이스',x:1,s:'삿포로역과 바로 연결된 대형 복합 쇼핑몰'},
@@ -304,14 +307,17 @@ let st={pack:{},stamp:{}};try{const v=JSON.parse(localStorage.getItem(KEY)||'nul
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const Q={'인천공항 집결 · 출국 준비':'Incheon International Airport Terminal 1','신치토세 국제공항 도착':'New Chitose Airport International Terminal','시코츠 호수':'Lake Shikotsu','조잔케이로 이동, 호텔 체크인':'Jozankei View Hotel','아사리카와 온천 스키장':'Asarigawa Onsen Ski Resort','오타루 관광':'Otaru Canal','삿포로로 이동, 호텔 체크인':'New Otani Inn Sapporo','스텔라 플레이스':'Sapporo Stellar Place','다이마루 백화점':'Daimaru Sapporo','스스키노 코코노':'COCONO SUSUKINO','모유쿠':'moyuk SAPPORO','다누키코지 상점가':'Tanukikoji Shopping Street Sapporo','북해도 구 도청사':'Former Hokkaido Government Office Building','치토세 공항 국내선 청사':'New Chitose Airport Domestic Terminal','인천공항 도착 후 해산':'Incheon International Airport Terminal 1','조잔케이 뷰 호텔':'Jozankei View Hotel','뉴오타니 인 삿포로':'New Otani Inn Sapporo','오타루 우시오테이':'Otaru Ushiotei','CRAB HOUSE HOKKAIDO':'CRAB HOUSE HOKKAIDO Sapporo'};
+const PIN='<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const lk=t=>Q[t]?`<a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(Q[t])}" target="_blank" rel="noopener" title="구글 지도에서 보기">${t}${PIN}</a>`:t;
 const daysEl=document.getElementById('days');
 daysEl.innerHTML=days.map((d,i)=>`
 <article class="day" id="day${i+1}">
  <div class="dh"><div class="n">${d.n}</div><h3>${d.d} (${d.w})</h3><p>${d.r}</p><button class="stamp-btn" type="button" data-i="${i}">도장 찍기</button></div>
- <ol class="tl">${d.it.map(x=>`<li class="${x.x?'sight':''}"><span class="t">${x.t||'<i></i>'}</span><span><b>${x.h}</b>${x.s?`<small>${x.s}</small>`:''}</span></li>`).join('')}</ol>
+ <ol class="tl">${d.it.map(x=>`<li class="${x.x?'sight':''}"><span class="t">${x.t||'<i></i>'}</span><span><b>${lk(x.h)}</b>${x.s?`<small>${x.s}</small>`:''}</span></li>`).join('')}</ol>
  <div class="side">
-  <div class="meal"><h4>식사</h4><dl>${d.m.map(m=>`<dt>${m[0]}</dt><dd class="${m[3]?'free':''}">${m[1]}${m[2]?`<small>${m[2]}</small>`:''}</dd>`).join('')}</dl></div>
-  ${d.ho?`<div class="hotel"><h4>숙소</h4><strong>${d.ho[0]}</strong><small>${d.ho[1]} · 또는 동급</small></div>`:''}
+  <div class="meal"><h4>식사</h4><dl>${d.m.map(m=>`<dt>${m[0]}</dt><dd class="${m[3]?'free':''}">${m[1]}${m[2]?`<small>${lk(m[2])}</small>`:''}</dd>`).join('')}</dl></div>
+  ${d.ho?`<div class="hotel"><h4>숙소</h4><strong>${lk(d.ho[0])}</strong><small>${d.ho[1]} · 또는 동급</small></div>`:''}
  </div>
  <div class="stamp" aria-hidden="true">WEEKENDS<br>${d.d}<br>DONE!</div>
 </article>`).join('');
